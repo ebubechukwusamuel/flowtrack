@@ -1,10 +1,10 @@
 import { PrismaClient } from "@/generated/prisma"
-import { PrismaNeon } from "@prisma/adapter-neon"
+import { PrismaPg } from "@prisma/adapter-pg"
 
 function getPrisma() {
   const globalForPrisma = globalThis as unknown as { _prisma?: PrismaClient }
   if (!globalForPrisma._prisma) {
-    const adapter = new PrismaNeon({
+    const adapter = new PrismaPg({
       connectionString: process.env.DATABASE_URL!,
     })
     globalForPrisma._prisma = new PrismaClient({ adapter })

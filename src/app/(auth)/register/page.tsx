@@ -63,7 +63,7 @@ export default function RegisterPage() {
         )}
 
         <div className="space-y-2">
-          <label htmlFor="name" className="text-sm font-medium">Company Name</label>
+          <label htmlFor="name" className="text-sm font-medium">Your Name</label>
           <input
             id="name"
             type="text"
@@ -71,7 +71,7 @@ export default function RegisterPage() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500 dark:border-zinc-700 dark:bg-zinc-900"
-            placeholder="Your company or team name"
+            placeholder="Your full name"
           />
         </div>
 

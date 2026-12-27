@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { getSession } from "@/lib/auth"
 import { prisma } from "@/lib/db"
+import { isOnCall } from "@/lib/access"
 
 export async function GET(req: Request, { params }: { params: Promise<{ callId: string }> }) {
   try {
@@ -8,6 +9,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ callId: 
     if (!session?.user?.id) return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
 
     const { callId } = await params
+    if (!(await isOnCall(session.user.id, callId))) return NextResponse.json({ error: "Call not found" }, { status: 404 })
     const call = await prisma.call.findUnique({
       where: { id: callId },
       include: {
@@ -30,6 +32,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ callId
     if (!session?.user?.id) return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
 
     const { callId } = await params
+    if (!(await isOnCall(session.user.id, callId))) return NextResponse.json({ error: "Call not found" }, { status: 404 })
     const body = await req.json()
 
     const updateData: any = {}
@@ -63,6 +66,7 @@ export async function DELETE(req: Request, { params }: { params: Promise<{ callI
     if (!session?.user?.id) return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
 
     const { callId } = await params
+    if (!(await isOnCall(session.user.id, callId))) return NextResponse.json({ error: "Call not found" }, { status: 404 })
     await prisma.call.update({
       where: { id: callId },
       data: { status: "missed", endedAt: new Date() },

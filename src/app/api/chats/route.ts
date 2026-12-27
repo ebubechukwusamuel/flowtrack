@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { getSession } from "@/lib/auth"
 import { prisma } from "@/lib/db"
+import { areTeammates } from "@/lib/access"
 import { getOrCreateOrg } from "@/lib/org"
 
 export async function GET() {
@@ -41,6 +42,11 @@ export async function POST(req: Request) {
 
     const membership = await getOrCreateOrg(session.user.id, session.user.name, session.user.email)
     const body = await req.json()
+
+    const others: string[] = body.participantIds ?? (body.participantId ? [body.participantId] : [])
+    if (others.length && !(await areTeammates(session.user.id, others))) {
+      return NextResponse.json({ error: "You can only chat with your teammates" }, { status: 403 })
+    }
 
     // Group chat creation
     if (body.participantIds) {

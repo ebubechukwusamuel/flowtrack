@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { getSession } from "@/lib/auth"
 import { prisma } from "@/lib/db"
+import { areTeammates, isChatMember } from "@/lib/access"
 import { getOrCreateOrg } from "@/lib/org"
 
 export async function GET() {
@@ -34,6 +35,10 @@ export async function POST(req: Request) {
 
     const { receiverId, chatId, isVideo } = await req.json()
     if (!receiverId) return NextResponse.json({ error: "receiverId required" }, { status: 400 })
+
+    if (!(await areTeammates(session.user.id, [receiverId])) || (chatId && !(await isChatMember(session.user.id, chatId)))) {
+      return NextResponse.json({ error: "You can only call your teammates" }, { status: 403 })
+    }
 
     const call = await prisma.call.create({
       data: {
