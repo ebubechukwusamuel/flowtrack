@@ -92,7 +92,7 @@ export function ProjectBoard({ project, users, currentUserId, isAdmin: _isAdmin 
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex items-center justify-between border-b border-zinc-200 bg-white px-6 py-4 dark:border-zinc-800 dark:bg-zinc-900">
+      <div className="flex items-center justify-between gap-3 border-b border-zinc-200 bg-white px-6 py-4 dark:border-zinc-800 dark:bg-zinc-900">
         <div className="flex items-center gap-3">
           <Link href="/projects" className="rounded-lg p-1.5 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800">
             <ArrowLeft className="h-4 w-4" />
@@ -108,7 +108,7 @@ export function ProjectBoard({ project, users, currentUserId, isAdmin: _isAdmin 
         {isAdmin && (
           <button
             onClick={() => { setEditingTask(null); setDialogOpen(true) }}
-            className="inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+            className="inline-flex items-center gap-2 shrink-0 whitespace-nowrap rounded-lg px-4 py-2 text-sm font-medium bg-[#CAFF33] text-black hover:bg-[#D1FF4D]"
           >
             <Plus className="h-4 w-4" /> New Task
           </button>
@@ -117,7 +117,7 @@ export function ProjectBoard({ project, users, currentUserId, isAdmin: _isAdmin 
 
       <div className="flex-1 overflow-auto p-6">
         {isAdmin ? (
-          <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 overflow-hidden">
+          <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900">
@@ -166,7 +166,7 @@ export function ProjectBoard({ project, users, currentUserId, isAdmin: _isAdmin 
                             {new Date(task.dueDate).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
                           </span>
                         ) : (
-                          <span className="text-xs text-zinc-400">—</span>
+                          <span className="text-xs text-zinc-400">None</span>
                         )}
                       </td>
                       <td className="px-4 py-3">
@@ -185,7 +185,7 @@ export function ProjectBoard({ project, users, currentUserId, isAdmin: _isAdmin 
                             <ExternalLink className="h-3 w-3" /> View
                           </a>
                         ) : (
-                          <span className="text-xs text-zinc-400">—</span>
+                          <span className="text-xs text-zinc-400">None</span>
                         )}
                       </td>
                       <td className="px-4 py-3 text-right">

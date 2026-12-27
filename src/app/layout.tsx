@@ -23,13 +23,13 @@ const lexend = Lexend({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://flowstarck.vercel.app"),
-  title: "FlowTrack — Project management that flows",
+  title: "FlowTrack: Project management that flows",
   description:
-    "Kanban boards, team collaboration, and analytics — all in one place. Simple enough for solo freelancers, powerful enough for growing teams.",
+    "Kanban boards, team collaboration, and analytics, all in one place. Simple enough for solo freelancers, powerful enough for growing teams.",
   openGraph: {
-    title: "FlowTrack — Project management that flows",
+    title: "FlowTrack: Project management that flows",
     description:
-      "Kanban boards, team collaboration, and analytics — all in one place. Simple enough for solo freelancers, powerful enough for growing teams.",
+      "Kanban boards, team collaboration, and analytics, all in one place. Simple enough for solo freelancers, powerful enough for growing teams.",
     url: "https://flowstarck.vercel.app",
     siteName: "FlowTrack",
     locale: "en_US",
@@ -38,9 +38,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "FlowTrack — Project management that flows",
+    title: "FlowTrack: Project management that flows",
     description:
-      "Kanban boards, team collaboration, and analytics — all in one place.",
+      "Kanban boards, team collaboration, and analytics, all in one place.",
     images: ["/og-image.png"],
   },
 }

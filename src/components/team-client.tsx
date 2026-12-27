@@ -64,8 +64,8 @@ export function TeamClient({
         <div className="flex items-center gap-3">
           <Users className="h-6 w-6 text-[#CAFF33]" />
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">{orgName}</h1>
-            <p className="text-sm text-zinc-500 dark:text-zinc-400">{memberList.length} members</p>
+            <h1 className="text-2xl font-bold tracking-tight">Team</h1>
+            <p className="text-sm text-zinc-500 dark:text-zinc-400">{orgName} · {memberList.length} {memberList.length === 1 ? "member" : "members"}</p>
           </div>
         </div>
       </motion.div>
@@ -90,7 +90,7 @@ export function TeamClient({
               />
             </div>
             <button type="submit" disabled={inviting || !inviteEmail.trim()}
-              className="inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800 disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+              className="inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium disabled:opacity-50 bg-[#CAFF33] text-black hover:bg-[#D1FF4D]"
             >
               <Send className="h-4 w-4" />
               {inviting ? "Sending..." : "Send Invite"}

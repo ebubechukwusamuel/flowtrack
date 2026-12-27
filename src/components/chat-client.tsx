@@ -900,7 +900,7 @@ export function ChatClient({ userId }: { userId: string }) {
   }
 
   return (
-    <div className="flex h-[calc(100vh-0px)] bg-[#1A1A1A]">
+    <div className="flex h-full bg-[#1A1A1A]">
       {/* Sidebar */}
       <div className={`w-full md:w-80 lg:w-96 border-r border-[#262626] flex flex-col ${selectedChat ? "hidden md:flex" : "flex"}`}>
         <div className="p-4 border-b border-[#262626]">

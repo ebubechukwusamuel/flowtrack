@@ -120,7 +120,7 @@ export function ProfileClient({ user: initialUser }: { user: ProfileUser }) {
   }
 
   return (
-    <div className="p-6 space-y-8 max-w-2xl">
+    <div className="mx-auto w-full p-4 sm:p-6 space-y-8 max-w-2xl">
       <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }}>
         <div className="flex items-center gap-3">
           <User className="h-6 w-6 text-[#CAFF33]" />
@@ -149,7 +149,7 @@ export function ProfileClient({ user: initialUser }: { user: ProfileUser }) {
             <button
               onClick={() => fileInputRef.current?.click()}
               disabled={uploadingAvatar}
-              className="absolute -bottom-1 -right-1 rounded-full bg-zinc-900 p-1.5 text-white hover:bg-zinc-800 disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900"
+              className="absolute -bottom-1 -right-1 rounded-full p-1.5 disabled:opacity-50 bg-[#CAFF33] text-black hover:bg-[#D1FF4D]"
             >
               <Camera className="h-3 w-3" />
             </button>
@@ -198,7 +198,7 @@ export function ProfileClient({ user: initialUser }: { user: ProfileUser }) {
               <span>Member since {new Date(initialUser.createdAt).toLocaleDateString("en-US", { month: "long", year: "numeric" })}</span>
             </div>
             <button type="submit" disabled={savingProfile}
-              className="inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800 disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+              className="inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium disabled:opacity-50 bg-[#CAFF33] text-black hover:bg-[#D1FF4D]"
             >
               <Save className="h-4 w-4" />
               {savingProfile ? "Saving..." : "Save"}
@@ -252,7 +252,7 @@ export function ProfileClient({ user: initialUser }: { user: ProfileUser }) {
 
           <div className="flex justify-end">
             <button type="submit" disabled={savingProfile}
-              className="inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium disabled:opacity-50 bg-[#CAFF33] text-black hover:bg-[#D1FF4D]"
             >
               <Save className="h-4 w-4" />
               Save preferences
@@ -297,7 +297,7 @@ export function ProfileClient({ user: initialUser }: { user: ProfileUser }) {
 
           <div className="flex justify-end">
             <button type="submit" disabled={savingPassword}
-              className="inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium disabled:opacity-50 bg-[#CAFF33] text-black hover:bg-[#D1FF4D]"
             >
               <Lock className="h-4 w-4" />
               {savingPassword ? "Changing..." : "Change Password"}

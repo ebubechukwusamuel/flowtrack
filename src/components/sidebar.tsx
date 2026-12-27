@@ -20,6 +20,8 @@ import {
   Bell,
   User,
   MessageSquare,
+  Menu,
+  X,
 } from "lucide-react"
 import { useState, useEffect } from "react"
 import { tapScale, hoverLift, staggerContainer, staggerItem } from "@/lib/hooks/use-animation"
@@ -46,6 +48,12 @@ export function Sidebar({
   const [collapsed, setCollapsed] = useState(false)
   const [projectsOpen, setProjectsOpen] = useState(true)
   const [projects, setProjects] = useState(initialProjects)
+  const [mobileOpen, setMobileOpen] = useState(false)
+
+  // Close the phone menu after moving to another page
+  useEffect(() => {
+    setMobileOpen(false)
+  }, [pathname])
 
   const isAdmin = orgRole === "admin"
   const isMemberView = searchParams.get("view") === "member"
@@ -101,10 +109,22 @@ export function Sidebar({
   }
 
   return (
+    <>
+    <header className="flex items-center justify-between border-b border-zinc-200 bg-white px-4 py-3 md:hidden dark:border-zinc-800 dark:bg-zinc-900 shrink-0">
+      <Link href="/dashboard" className="flex items-center gap-2">
+        <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#262626] bg-[#1C1C1C] text-sm font-bold text-[#CAFF33]">FT</span>
+        <span className="text-base font-bold tracking-tight">FlowTrack</span>
+      </Link>
+      <button type="button" onClick={() => { setCollapsed(false); setMobileOpen(true) }} aria-label="Open menu" aria-expanded={mobileOpen} className="rounded-lg p-2 text-zinc-400 hover:bg-zinc-800">
+        <Menu className="h-6 w-6" />
+      </button>
+    </header>
+    {mobileOpen && <div className="fixed inset-0 z-40 bg-black/70 md:hidden" onClick={() => setMobileOpen(false)} aria-hidden="true" />}
     <motion.aside
+      onClick={(e) => { if ((e.target as HTMLElement).closest("a")) setMobileOpen(false) }}
       animate={{ width: collapsed ? 64 : 224 }}
       transition={{ type: "spring", stiffness: 300, damping: 30 }}
-      className="flex flex-col border-r border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 overflow-hidden shrink-0"
+      className={`flex flex-col border-r border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 overflow-hidden shrink-0 max-md:fixed max-md:inset-y-0 max-md:left-0 max-md:z-50 max-md:!w-64 max-md:transition-[transform,visibility] ${mobileOpen ? "" : "max-md:-translate-x-full max-md:invisible"}`}
     >
       {/* Header */}
       <div className="flex items-center justify-between border-b border-zinc-200 p-4 dark:border-zinc-800">
@@ -120,7 +140,8 @@ export function Sidebar({
           </Link>
         )}
         <motion.button
-          onClick={() => setCollapsed(!collapsed)}
+          onClick={() => (window.innerWidth < 768 ? setMobileOpen(false) : setCollapsed(!collapsed))}
+          aria-label="Collapse or close menu"
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
           className="rounded-lg p-1.5 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800"
@@ -305,5 +326,6 @@ export function Sidebar({
         </motion.button>
       </div>
     </motion.aside>
+    </>
   )
 }

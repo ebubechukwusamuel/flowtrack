@@ -17,14 +17,14 @@ export default async function DashboardLayout({ children }: { children: React.Re
   })
 
   return (
-    <div className="flex h-screen">
+    <div className="flex h-dvh flex-col md:flex-row">
       <Sidebar
         user={{ name: session.user.name, email: session.user.email, image: session.user.image }}
         orgName={membership.organization.name}
         orgRole={membership.role}
         projects={projects.map((p) => ({ id: p.id, name: p.name, color: p.color }))}
       />
-      <main className="flex-1 overflow-auto bg-zinc-50 dark:bg-zinc-950">
+      <main className="flex-1 min-h-0 min-w-0 overflow-auto bg-zinc-50 dark:bg-zinc-950">
         {children}
       </main>
     </div>

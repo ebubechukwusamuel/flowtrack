@@ -58,11 +58,11 @@ export function ActivityClient({ notifications, activities }: { notifications: N
   const unreadNotifications = notifications.filter((n) => !n.readAt)
 
   return (
-    <div className="p-6 space-y-8 max-w-3xl">
+    <div className="mx-auto w-full p-4 sm:p-6 space-y-8 max-w-3xl">
       <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }}>
         <div className="flex items-center gap-3">
           <Bell className="h-6 w-6 text-[#CAFF33]" />
-          <h1 className="text-2xl font-bold tracking-tight">Notifications</h1>
+          <h1 className="text-2xl font-bold tracking-tight">Activity</h1>
           {unreadNotifications.length > 0 && (
             <span className="rounded-full bg-red-500/10 text-red-400 text-xs px-2 py-0.5 font-medium">
               {unreadNotifications.length} unread

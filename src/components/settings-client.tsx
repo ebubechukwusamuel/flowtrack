@@ -75,7 +75,7 @@ export function SettingsClient({
   }
 
   return (
-    <div className="p-6 space-y-8 max-w-2xl">
+    <div className="mx-auto w-full p-4 sm:p-6 space-y-8 max-w-2xl">
       <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }}>
         <div className="flex items-center gap-3">
           <Settings className="h-6 w-6 text-[#CAFF33]" />
@@ -103,7 +103,7 @@ export function SettingsClient({
           </div>
           <div className="flex items-center gap-3 justify-end">
             <button type="submit" disabled={savingOrg}
-              className="inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800 disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+              className="inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium disabled:opacity-50 bg-[#CAFF33] text-black hover:bg-[#D1FF4D]"
             >
               <Save className="h-4 w-4" />
               {savingOrg ? "Saving..." : "Save"}
@@ -158,7 +158,7 @@ export function SettingsClient({
           {smtpSaved && <p className="text-sm text-[#CAFF33]">SMTP settings saved! Emails will now be delivered.</p>}
           <div className="flex justify-end">
             <button type="submit" disabled={savingSmtp}
-              className="inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800 disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+              className="inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium disabled:opacity-50 bg-[#CAFF33] text-black hover:bg-[#D1FF4D]"
             >
               <Server className="h-4 w-4" />
               {savingSmtp ? "Saving..." : "Save SMTP"}
@@ -180,7 +180,7 @@ export function SettingsClient({
           <p className="text-sm text-zinc-400">Loading...</p>
         ) : (
           <>
-            <div className="grid grid-cols-4 gap-3 mb-4">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
               <div className="rounded-lg bg-zinc-50 p-3 dark:bg-zinc-800/50">
                 <p className="text-xs text-zinc-400">Sent</p>
                 <p className="text-lg font-semibold text-[#CAFF33]">{emailStats.sent}</p>

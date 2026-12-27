@@ -103,7 +103,7 @@ export function NewProjectForm() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-800 disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+          className="w-full rounded-lg px-4 py-2 text-sm font-medium transition-colors disabled:opacity-50 bg-[#CAFF33] text-black hover:bg-[#D1FF4D]"
         >
           {loading ? "Creating..." : "Create project"}
         </button>

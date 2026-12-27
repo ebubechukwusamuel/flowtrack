@@ -340,7 +340,7 @@ function AdminDashboard({
             <h1 className="text-2xl md:text-3xl font-semibold tracking-tight text-white leading-tight">
               Welcome Back, {user.name.split(" ")[0]}
             </h1>
-            <p className="text-xs font-light text-zinc-500">{orgName} Workspace Admin Console</p>
+            <p className="text-xs font-light text-zinc-500">{orgName} workspace overview</p>
           </div>
           
           {/* Header Action Items */}

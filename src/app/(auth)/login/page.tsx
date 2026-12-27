@@ -3,7 +3,7 @@
 import { Suspense, useState } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import Link from "next/link"
-import { UserPlus, Building2, ArrowLeft } from "lucide-react"
+import { UserPlus, ArrowLeft } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
 
 function LoginForm() {
@@ -109,13 +109,6 @@ function LoginForm() {
             <span className="bg-zinc-50 px-2 text-zinc-400 dark:bg-zinc-950">or</span>
           </div>
         </div>
-        <Link
-          href="/register"
-          className="flex items-center justify-center gap-2 rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-900"
-        >
-          <Building2 className="h-4 w-4" />
-          Create a company
-        </Link>
         <Link
           href="/join"
           className="flex items-center justify-center gap-2 rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-900"

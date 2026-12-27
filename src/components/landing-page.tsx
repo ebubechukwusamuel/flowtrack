@@ -281,7 +281,7 @@ export default function LandingPage() {
             >
               <span className="w-2.5 h-2.5 rounded-full bg-[#CAFF33] animate-pulse shrink-0" />
               <span className="text-sm font-light text-white tracking-wide">
-                ✓ Active Task Management Enabled
+                ✓ Task management built in
               </span>
             </motion.div>
 
@@ -518,7 +518,7 @@ export default function LandingPage() {
                     href={p.link}
                     className="inline-flex items-center gap-2 text-sm font-medium text-white group-hover:text-[#CAFF33] transition-colors"
                   >
-                    Activate Product <ChevronRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                    Get started <ChevronRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </div>
               </motion.div>
@@ -830,7 +830,7 @@ export default function LandingPage() {
                     </div>
                     <h3 className="text-lg font-medium text-white">Local Contact Database</h3>
                     <p className="text-xs font-light text-zinc-400 leading-relaxed">
-                      Every invited team member and new registration is automatically stored in your local contacts table — no external API needed, no rate limits, full control.
+                      Every invited team member and new registration is automatically stored in your local contacts table, with no external API needed, no rate limits and full control.
                     </p>
                     <div className="pt-2 text-xs font-mono text-[#D1FF4D] bg-[#22251B] p-4 rounded-xl border border-[#2d3224] overflow-x-auto">
                       {`// Contacts saved locally in your database\nawait prisma.emailContact.create({\n  data: { email, name, organizationId }\n});`}
