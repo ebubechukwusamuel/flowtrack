@@ -158,3 +158,43 @@
 /* ─── CTA arrow nudge ─── */
 .cta-arrow { transition: transform 0.2s ease; }
 .cta-btn:hover .cta-arrow { transform: translateX(4px); }
+
+/* ---- App shell: charcoal page, slim rail, phone dock ---- */
+.app-shell { background: #1c1d21; }
+body:has(.app-shell) { background: #1c1d21; }
+
+.rail {
+  display: flex; flex-direction: column; align-items: center;
+  width: 72px; height: 100%; padding: 12px 0;
+  border-radius: 34px; background: #08090a;
+  overflow-y: auto; overflow-x: hidden; scrollbar-width: none;
+}
+.rail-item {
+  position: relative; display: flex; flex-shrink: 0; align-items: center; justify-content: center;
+  height: 46px; margin-left: 11px; padding-right: 11px;
+  border-radius: 23px 0 0 23px; color: rgba(255,255,255,0.48);
+  transition: color .15s ease;
+}
+.rail-item:hover { color: #fff; }
+.rail-item:focus-visible { outline: 2px solid #CAFF33; outline-offset: -4px; }
+.rail-item-active { background: #1c1d21; color: #fff; }
+.rail-item-active svg { color: #CAFF33; }
+/* The two inward curves that join the tab to the page */
+.rail-item-active::before, .rail-item-active::after {
+  content: ""; position: absolute; right: 0; width: 18px; height: 18px; pointer-events: none;
+}
+.rail-item-active::before { bottom: 100%; background: radial-gradient(circle at 0 0, transparent 17.5px, #1c1d21 18px); }
+.rail-item-active::after { top: 100%; background: radial-gradient(circle at 0 100%, transparent 17.5px, #1c1d21 18px); }
+
+.dock {
+  position: fixed; z-index: 45; left: 0; right: 0; bottom: calc(12px + env(safe-area-inset-bottom));
+  display: flex; justify-content: center; gap: 10px; padding: 0 12px; pointer-events: none;
+}
+.dock-button {
+  position: relative; pointer-events: auto; display: flex; align-items: center; justify-content: center;
+  width: 58px; height: 58px; border-radius: 20px; background: #0c0d0f; color: rgba(255,255,255,0.7);
+  border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 24px rgba(0,0,0,0.45);
+}
+.dock-button-active { background: #fff; color: #0c0d0f; }
+@media (min-width: 768px) { .dock { display: none; } }
+
