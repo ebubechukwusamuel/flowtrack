@@ -121,11 +121,11 @@ export default function LandingPage() {
     <div className="min-h-screen bg-[#1A1A1A] font-lexend text-white overflow-x-hidden relative selection:bg-[#CAFF33] selection:text-[#1A1A1A]">
       
       {/* 1. HEADER / NAVIGATION BAR */}
-      <header className="fixed top-0 inset-x-0 z-50 bg-[#1A1A1A]/85 backdrop-blur-md border-b border-[#262626] transition-all duration-300">
-        <div className="max-w-[1400px] mx-auto px-6 h-[80px] flex items-center justify-between">
+      <header className="fixed top-3.5 inset-x-3 z-50 mx-auto max-w-[1120px]">
+        <div className="h-[62px] pl-3 pr-2.5 flex items-center justify-between rounded-full border border-white/10 bg-[#121212]/95 backdrop-blur-md">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-[40px] h-[40px] bg-gradient-to-br from-[#1C1C1C] to-[#262626] border border-[#262626] rounded-xl flex items-center justify-center transition-all group-hover:border-[#CAFF33]/30">
+            <div className="w-[40px] h-[40px] bg-gradient-to-br from-[#1C1C1C] to-[#262626] border border-[#262626] rounded-full flex items-center justify-center transition-all group-hover:border-[#CAFF33]/30">
               <span className="text-[#CAFF33] font-bold text-lg">FT</span>
             </div>
             <span className="text-xl font-bold tracking-tight text-white transition-colors group-hover:text-[#CAFF33]">
@@ -157,7 +157,8 @@ export default function LandingPage() {
           {/* Mobile toggle */}
           <button 
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 text-zinc-400 hover:text-white focus:outline-none"
+            aria-label="Menu"
+            className="md:hidden flex h-11 w-11 items-center justify-center rounded-full bg-white/[0.07] text-zinc-200 hover:text-white focus:outline-none"
           >
             {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
@@ -170,7 +171,7 @@ export default function LandingPage() {
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="md:hidden bg-[#1C1C1C] border-b border-[#262626] px-6 py-6 absolute top-[80px] inset-x-0 space-y-4 flex flex-col z-50"
+              className="md:hidden bg-[#121212] border border-white/10 rounded-[26px] px-6 py-6 absolute top-[70px] inset-x-0 space-y-4 flex flex-col z-50"
             >
               <Link 
                 onClick={() => setMobileMenuOpen(false)} 
@@ -211,7 +212,7 @@ export default function LandingPage() {
               <Link 
                 onClick={() => setMobileMenuOpen(false)} 
                 href="/register" 
-                className="w-full text-center py-3 rounded-xl bg-[#CAFF33] text-[#1C1C1C] font-semibold hover:bg-[#d8ff5c] transition-colors"
+                className="w-full text-center py-3 rounded-full bg-[#CAFF33] text-[#1C1C1C] font-semibold hover:bg-[#d8ff5c] transition-colors"
               >
                 Get Started
               </Link>
