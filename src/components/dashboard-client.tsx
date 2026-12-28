@@ -201,51 +201,6 @@ function formatRelativeTime(dateStr: string) {
   return new Date(dateStr).toLocaleDateString("en-US", { month: "short", day: "numeric" })
 }
 
-// Month calendar with the days that have tasks due
-function DueCalendar({ items }: { items: { id: string; title: string; dueDate: string | null }[] }) {
-  const now = new Date()
-  const year = now.getFullYear()
-  const month = now.getMonth()
-  const lead = new Date(year, month, 1).getDay()
-  const cells = Math.ceil((lead + new Date(year, month + 1, 0).getDate()) / 7) * 7
-  const due = items.filter((t) => t.dueDate).map((t) => ({ ...t, date: new Date(t.dueDate!) }))
-  const marked = new Set(due.filter((t) => t.date.getMonth() === month && t.date.getFullYear() === year).map((t) => t.date.getDate()))
-  const today = new Date(year, month, now.getDate())
-  const next = due.filter((t) => t.date >= today).sort((a, b) => +a.date - +b.date).slice(0, 2)
-
-  return (
-    <section className="rounded-[22px] bg-[#CAFF33] p-5 text-[#141518]" suppressHydrationWarning>
-      <div className="mb-3 flex items-end justify-between">
-        <h2 className="text-lg font-bold">Due dates</h2>
-        <p className="text-sm font-semibold opacity-70">{now.toLocaleDateString("en-GB", { month: "long", year: "numeric" })}</p>
-      </div>
-      <div className="mx-auto grid max-w-sm grid-cols-7 gap-y-1.5 text-center text-[11px]">
-        {["S", "M", "T", "W", "T", "F", "S"].map((d, i) => <span key={i} className="font-bold opacity-60">{d}</span>)}
-        {Array.from({ length: cells }, (_, i) => {
-          const d = new Date(year, month, i - lead + 1)
-          const inMonth = d.getMonth() === month
-          const isToday = inMonth && d.getDate() === now.getDate()
-          return (
-            <span key={i} className={`relative mx-auto flex h-8 w-8 items-center justify-center rounded-full font-semibold ${!inMonth ? "border border-dashed border-black/30 opacity-50" : isToday ? "bg-[#141518] text-[#CAFF33]" : "bg-black/10"}`}>
-              {d.getDate()}
-              {inMonth && marked.has(d.getDate()) && <span className="absolute -bottom-0.5 h-2 w-2 rounded-full bg-red-500 ring-2 ring-[#CAFF33]" />}
-            </span>
-          )
-        })}
-      </div>
-      <div className="mt-4 space-y-1.5">
-        {next.length === 0 && <p className="text-xs font-medium opacity-70">Nothing coming up. Task due dates show here.</p>}
-        {next.map((t) => (
-          <p key={t.id} className="flex items-center justify-between gap-2 rounded-xl bg-black/10 px-3 py-2 text-xs font-semibold">
-            <span className="truncate">{t.title}</span>
-            <span className="shrink-0 opacity-70">{t.date.toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</span>
-          </p>
-        ))}
-      </div>
-    </section>
-  )
-}
-
 // ----------------------------------------------------
 // 1. REUSABLE FIGMA-STYLE STAT CARD
 // ----------------------------------------------------
@@ -269,7 +224,7 @@ function FigmaStatCard({
       transition={{ duration: 0.4, delay: 0.05 + i * 0.05, ease: [0.2, 0, 0.15, 1] }}
       whileHover={{ y: -4, boxShadow: "0 16px 40px rgba(0,0,0,0.3)" }}
       whileTap={{ scale: 0.98 }}
-      className="bg-[#2a2b30] rounded-[22px] p-5 transition-all duration-300 group cursor-default"
+      className="bg-[#1C1C1C] border border-[#262626] rounded-2xl p-5 shadow-[0_1px_3px_0_rgba(0,0,0,0.04)] hover:border-[#CAFF33]/30 transition-all duration-300 group cursor-default"
     >
       <div className="flex items-start justify-between gap-4">
         <div className="space-y-1.5">
@@ -308,7 +263,6 @@ function AdminDashboard({
   tasks: DashboardTask[]
 }) {
   const [activeFaqTab, setActiveFaqTab] = useState<"monthly" | "weekly">("monthly")
-  const [query, setQuery] = useState("")
   const [dateFilter, setDateFilter] = useState("all")
   const [dateFilterOpen, setDateFilterOpen] = useState(false)
   const [customStart, setCustomStart] = useState("")
@@ -377,29 +331,25 @@ function AdminDashboard({
   ].filter((item) => item.value > 0)
 
   return (
-    <div className="mx-auto max-w-6xl space-y-4 p-3 sm:p-4 text-white font-lexend">
+    <div className="p-6 space-y-8 bg-[#1A1A1A] min-h-screen text-white font-lexend">
       
       {/* HEADER SECTION (Figma Welcome + Actions) */}
       <Section delay={0}>
-        <div className="flex items-center justify-between gap-3 rounded-[32px] border border-white/10 bg-[#101113] py-2 pl-6 pr-2.5">
-          <div className="min-w-0 py-1">
-            <h1 className="truncate text-lg font-semibold tracking-tight text-white leading-tight">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-[#262626]">
+          <div className="space-y-1">
+            <h1 className="text-2xl md:text-3xl font-semibold tracking-tight text-white leading-tight">
               Welcome Back, {user.name.split(" ")[0]}
             </h1>
             <p className="text-xs font-light text-zinc-500">{orgName} workspace overview</p>
           </div>
           
           {/* Header Action Items */}
-          <div className="hidden items-center gap-3 md:flex">
+          <div className="flex items-center gap-4 self-end sm:self-center">
             {/* Search Input bar */}
             <div className="relative hidden md:block">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500" />
               <input
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                aria-label="Search tasks"
-                placeholder="Search tasks"
+                placeholder="Search analytics..."
                 className="w-48 bg-[#1C1C1C] border border-[#262626] rounded-xl pl-9 pr-3 py-1.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#CAFF33]/50 transition-all"
               />
             </div>
@@ -411,7 +361,7 @@ function AdminDashboard({
                 whileTap={{ scale: 0.9 }}
                 animate={stats.overdueCount > 0 ? { rotate: [0, -12, 12, -10, 10, -6, 6, -3, 3, 0] } : {}}
                 transition={{ duration: 0.6, ease: "easeInOut" }}
-                className="relative p-2.5 bg-white/[0.06] rounded-full cursor-pointer text-zinc-300 hover:text-white transition-colors"
+                className="relative p-2 bg-[#1C1C1C] border border-[#262626] rounded-xl cursor-pointer text-zinc-300 hover:text-white transition-colors"
               >
                 <Bell className="h-4.5 w-4.5" />
                 {unreadCount > 0 && (
@@ -432,7 +382,7 @@ function AdminDashboard({
               <motion.div
                 whileHover={{ borderColor: "#52525b" }}
                 whileTap={{ scale: 0.97 }}
-                className="flex items-center gap-2 px-3 py-1.5 bg-[#1C1C1C] border border-[#262626] rounded-full cursor-pointer"
+                className="flex items-center gap-2 px-3 py-1.5 bg-[#1C1C1C] border border-[#262626] rounded-xl cursor-pointer"
               >
                 <div className="h-6 w-6 rounded-full bg-zinc-700 flex items-center justify-center overflow-hidden shrink-0 text-xs text-white">
                   {user.image ? (
@@ -465,8 +415,7 @@ function AdminDashboard({
       )}
 
       {/* FIGMA STAT CARDS ROW (4 Columns) */}
-      <div className="grid gap-4 grid-cols-1 lg:grid-cols-3">
-      <div className="grid gap-4 grid-cols-2 lg:col-span-2">
+      <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
         <FigmaStatCard
           label="Total Workspace Tasks"
           value={stats.totalTasks}
@@ -496,11 +445,9 @@ function AdminDashboard({
           i={3}
         />
       </div>
-        <DueCalendar items={tasks.filter((t) => t.status !== "done")} />
-      </div>
 
       {/* FIGMA MIDDLE ROW: LINE CHART & DOUGHNUT */}
-      <div className="grid gap-4 grid-cols-1 lg:grid-cols-12">
+      <div className="grid gap-6 grid-cols-1 lg:grid-cols-12">
         
         {/* Left Column: Line Chart (Figma Orders Analytics) */}
         <motion.div
@@ -508,8 +455,8 @@ function AdminDashboard({
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.25 }}
           whileHover={{ boxShadow: "0 8px 30px rgba(0,0,0,0.15)" }}
-          className="lg:col-span-8 bg-[#2a2b30] rounded-[22px] p-5 xl:p-6 space-y-6 flex flex-col justify-between shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
-          <div className="flex items-center justify-between flex-wrap gap-4 border-b border-white/5 pb-4">
+          className="lg:col-span-8 bg-[#1C1C1C] border border-[#262626] rounded-2xl p-5 xl:p-6 space-y-6 flex flex-col justify-between shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
+          <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#262626] pb-4">
             <h2 className="text-base xl:text-lg font-medium text-white tracking-tight">
               Workspace Activity Analytics
             </h2>
@@ -560,11 +507,14 @@ function AdminDashboard({
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.35 }}
           whileHover={{ boxShadow: "0 8px 30px rgba(0,0,0,0.15)" }}
-          className="lg:col-span-4 bg-[#2a2b30] rounded-[22px] p-5 xl:p-6 flex flex-col justify-between shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
-          <div className="flex items-center justify-between border-b border-white/5 pb-4">
+          className="lg:col-span-4 bg-[#1C1C1C] border border-[#262626] rounded-2xl p-5 xl:p-6 flex flex-col justify-between shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
+          <div className="flex items-center justify-between border-b border-[#262626] pb-4">
             <h2 className="text-base xl:text-lg font-medium text-white tracking-tight">
               Completion Progress
             </h2>
+            <button className="text-zinc-500 hover:text-white transition-colors">
+              <MoreHorizontal className="h-4.5 w-4.5" />
+            </button>
           </div>
 
           {/* Recharts Doughnut Pie */}
@@ -623,10 +573,10 @@ function AdminDashboard({
       <Section delay={0.6}>
         <motion.div
           whileHover={{ boxShadow: "0 8px 30px rgba(0,0,0,0.15)" }}
-          className="bg-[#2a2b30] rounded-[22px] p-5 xl:p-6 space-y-6 shadow-[0_1px_3px_rgba(0,0,0,0.02)] overflow-hidden"
+          className="bg-[#1C1C1C] border border-[#262626] rounded-2xl p-5 xl:p-6 space-y-6 shadow-[0_1px_3px_rgba(0,0,0,0.02)] overflow-hidden"
         >
           
-          <div className="flex items-center justify-between border-b border-white/5 pb-4">
+          <div className="flex items-center justify-between border-b border-[#262626] pb-4">
             <div>
               <h2 className="text-base xl:text-lg font-medium text-white tracking-tight">
                 Workspace Task List
@@ -716,7 +666,7 @@ function AdminDashboard({
                   animate="visible"
                   className="divide-y divide-[#262626]/40 text-xs font-light text-zinc-300"
                 >
-                  {filteredTasks.filter((t) => t.title.toLowerCase().includes(query.trim().toLowerCase())).slice(0, 5).map((t, idx) => {
+                  {filteredTasks.slice(0, 5).map((t, idx) => {
                     const statusDot = STATUS_COLORS[t.status] || "#a1a1aa"
                     return (
                       <motion.tr
@@ -771,7 +721,7 @@ function AdminDashboard({
       </Section>
 
       {/* TEAM WORKLOAD & PROJECTS ROW */}
-      <div className="grid gap-4 grid-cols-1 lg:grid-cols-12">
+      <div className="grid gap-6 grid-cols-1 lg:grid-cols-12">
         
         {/* Left Column: Team Workload */}
         <motion.div
@@ -779,8 +729,8 @@ function AdminDashboard({
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.5 }}
           whileHover={{ boxShadow: "0 8px 30px rgba(0,0,0,0.15)" }}
-          className="lg:col-span-6 bg-[#2a2b30] rounded-[22px] p-5 xl:p-6 space-y-5 shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
-          <div className="flex items-center gap-2 border-b border-white/5 pb-4">
+          className="lg:col-span-6 bg-[#1C1C1C] border border-[#262626] rounded-2xl p-5 xl:p-6 space-y-5 shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
+          <div className="flex items-center gap-2 border-b border-[#262626] pb-4">
             <Users className="h-4.5 w-4.5 text-[#CAFF33]" />
             <h2 className="text-base font-medium text-white tracking-tight">Team Workload Distribution</h2>
           </div>
@@ -829,8 +779,8 @@ function AdminDashboard({
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.55 }}
           whileHover={{ boxShadow: "0 8px 30px rgba(0,0,0,0.15)" }}
-          className="lg:col-span-6 bg-[#2a2b30] rounded-[22px] p-5 xl:p-6 space-y-5 shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
-          <div className="flex items-center gap-2 border-b border-white/5 pb-4">
+          className="lg:col-span-6 bg-[#1C1C1C] border border-[#262626] rounded-2xl p-5 xl:p-6 space-y-5 shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
+          <div className="flex items-center gap-2 border-b border-[#262626] pb-4">
             <Activity className="h-4.5 w-4.5 text-[#CAFF33]" />
             <h2 className="text-base font-medium text-white tracking-tight">Recent Activity Stream</h2>
           </div>
@@ -924,27 +874,27 @@ function MemberDashboard({
   ].filter((item) => item.value > 0)
 
   return (
-    <div className="mx-auto max-w-6xl space-y-4 p-3 sm:p-4 text-white font-lexend">
+    <div className="p-6 space-y-8 bg-[#1A1A1A] min-h-screen text-white font-lexend">
       
       {/* HEADER ROW */}
       <Section delay={0}>
-        <div className="flex items-center justify-between gap-3 rounded-[32px] border border-white/10 bg-[#101113] py-2 pl-6 pr-2.5">
-          <div className="min-w-0 py-1">
-            <h1 className="truncate text-lg font-semibold tracking-tight text-white leading-tight">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-[#262626]">
+          <div className="space-y-1">
+            <h1 className="text-2xl md:text-3xl font-semibold tracking-tight text-white leading-tight">
               Welcome back, {user.name.split(" ")[0]}
             </h1>
             <p className="text-xs font-light text-zinc-500">{orgName} Member Portal</p>
           </div>
           
           {/* Actions */}
-          <div className="hidden items-center gap-3 md:flex">
+          <div className="flex items-center gap-4 self-end sm:self-center">
             <Link href="/activity">
               <motion.div
                 whileHover={{ scale: 1.05, borderColor: "#52525b" }}
                 whileTap={{ scale: 0.9 }}
                 animate={stats.myOverdueCount > 0 ? { rotate: [0, -12, 12, -10, 10, -6, 6, -3, 3, 0] } : {}}
                 transition={{ duration: 0.6, ease: "easeInOut" }}
-                className="relative p-2.5 bg-white/[0.06] rounded-full cursor-pointer text-zinc-300 hover:text-white transition-colors"
+                className="relative p-2 bg-[#1C1C1C] border border-[#262626] rounded-xl cursor-pointer text-zinc-300 hover:text-white transition-colors"
               >
                 <Bell className="h-4.5 w-4.5" />
                 {unreadCount > 0 && (
@@ -964,7 +914,7 @@ function MemberDashboard({
               <motion.div
                 whileHover={{ borderColor: "#52525b" }}
                 whileTap={{ scale: 0.97 }}
-                className="flex items-center gap-2 px-3 py-1.5 bg-[#1C1C1C] border border-[#262626] rounded-full cursor-pointer"
+                className="flex items-center gap-2 px-3 py-1.5 bg-[#1C1C1C] border border-[#262626] rounded-xl cursor-pointer"
               >
                 <div className="h-6 w-6 rounded-full bg-zinc-700 flex items-center justify-center overflow-hidden shrink-0 text-xs text-white">
                   {user.image ? (
@@ -997,8 +947,7 @@ function MemberDashboard({
       )}
 
       {/* FIGMA MEMBER STAT CARDS */}
-      <div className="grid gap-4 grid-cols-1 lg:grid-cols-3">
-      <div className="grid gap-4 grid-cols-2 lg:col-span-2">
+      <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
         <FigmaStatCard
           label="My Assigned Tasks"
           value={totalMyTasks}
@@ -1028,11 +977,9 @@ function MemberDashboard({
           i={3}
         />
       </div>
-        <DueCalendar items={myUpcomingTasks} />
-      </div>
 
       {/* FIGMA MIDDLE ROW: LINE CHART & DOUGHNUT */}
-      <div className="grid gap-4 grid-cols-1 lg:grid-cols-12">
+      <div className="grid gap-6 grid-cols-1 lg:grid-cols-12">
         
         {/* Line Chart Progress */}
         <motion.div
@@ -1040,8 +987,8 @@ function MemberDashboard({
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.25 }}
           whileHover={{ boxShadow: "0 8px 30px rgba(0,0,0,0.15)" }}
-          className="lg:col-span-8 bg-[#2a2b30] rounded-[22px] p-5 xl:p-6 space-y-6 flex flex-col justify-between shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
-          <div className="flex items-center justify-between flex-wrap gap-4 border-b border-white/5 pb-4">
+          className="lg:col-span-8 bg-[#1C1C1C] border border-[#262626] rounded-2xl p-5 xl:p-6 space-y-6 flex flex-col justify-between shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
+          <div className="flex items-center justify-between flex-wrap gap-4 border-b border-[#262626] pb-4">
             <h2 className="text-base xl:text-lg font-medium text-white tracking-tight">
               My Created Tasks
             </h2>
@@ -1084,8 +1031,8 @@ function MemberDashboard({
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.35 }}
           whileHover={{ boxShadow: "0 8px 30px rgba(0,0,0,0.15)" }}
-          className="lg:col-span-4 bg-[#2a2b30] rounded-[22px] p-5 xl:p-6 flex flex-col justify-between shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
-          <div className="flex items-center justify-between border-b border-white/5 pb-4">
+          className="lg:col-span-4 bg-[#1C1C1C] border border-[#262626] rounded-2xl p-5 xl:p-6 flex flex-col justify-between shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
+          <div className="flex items-center justify-between border-b border-[#262626] pb-4">
             <h2 className="text-base xl:text-lg font-medium text-white tracking-tight">
               My Task States
             </h2>
@@ -1144,9 +1091,9 @@ function MemberDashboard({
       <Section delay={0.65}>
         <motion.div
           whileHover={{ boxShadow: "0 8px 30px rgba(0,0,0,0.15)" }}
-          className="bg-[#2a2b30] rounded-[22px] p-5 xl:p-6 space-y-6 shadow-[0_1px_3px_rgba(0,0,0,0.02)]"
+          className="bg-[#1C1C1C] border border-[#262626] rounded-2xl p-5 xl:p-6 space-y-6 shadow-[0_1px_3px_rgba(0,0,0,0.02)]"
         >
-          <div className="border-b border-white/5 pb-4 flex items-center justify-between">
+          <div className="border-b border-[#262626] pb-4 flex items-center justify-between">
             <div>
               <h2 className="text-base xl:text-lg font-medium text-white tracking-tight">
                 My Upcoming Deadlines
